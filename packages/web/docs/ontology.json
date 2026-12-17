@@ -6,7 +6,7 @@
  },
  "name": "ÚÙ Design system — system map (ontology)",
  "description": "Knowledge map for AI: concepts, tokens, components, modes and the relations between them. Generated from tokens.json, the spec (§5 + components/*.md), real CSS / TSX and the decision trees; confused pairs are hand-written.",
- "generatedAt": "2026-11-18",
+ "generatedAt": "2026-12-17",
  "howToUse": [
   "Find a component: nodes of type Component; look at its usesToken / composedOf / confusedWith / chosenWhen edges.",
   "Find a token for a role: filter Token layer=semantic by role (background/object/border/overlay) and family.",
@@ -41,8 +41,8 @@
   "Component": 46,
   "Template": 6,
   "InternalComponent": 23,
-  "DecisionTree": 7,
-  "Answer": 5,
+  "DecisionTree": 10,
+  "Answer": 6,
   "Rule": 298
  },
  "nodes": [
@@ -5620,6 +5620,33 @@
    "type": "Answer",
    "name": "Xác thực khi gửi biểu mẫu",
    "note": "decision-tree answer that does not map to exactly one component (a usage / variant)"
+  },
+  {
+   "id": "decision:chon-nut",
+   "type": "DecisionTree",
+   "name": "Chọn nút",
+   "situation": "Màn cần một nút để người dùng làm một việc.",
+   "page": "Nền tảng/Cây quyết định/Chọn nút"
+  },
+  {
+   "id": "decision:dieu-huong",
+   "type": "DecisionTree",
+   "name": "Điều hướng",
+   "situation": "Người dùng cần biết mình đang ở đâu và đi tiếp bằng cách nào.",
+   "page": "Nền tảng/Cây quyết định/Điều hướng"
+  },
+  {
+   "id": "answer:Sang cây Phân loại nội dung",
+   "type": "Answer",
+   "name": "Sang cây Phân loại nội dung",
+   "note": "decision-tree answer that does not map to exactly one component (a usage / variant)"
+  },
+  {
+   "id": "decision:hien-trang-thai",
+   "type": "DecisionTree",
+   "name": "Hiện trạng thái",
+   "situation": "Màn cần cho người dùng thấy trạng thái của một thứ, hoặc báo có gì mới.",
+   "page": "Nền tảng/Cây quyết định/Hiện trạng thái"
   },
   {
    "id": "rule:global/1",
@@ -16820,6 +16847,120 @@
    "chosenWhen",
    "decision:xac-thuc",
    "Kiểm được ngay trên máy, không cần gọi máy chủ? — Không ⇒ Trùng tài khoản, mã giảm giá còn hiệu lực, số dư đủ hay không: phải hỏi máy chủ."
+  ],
+  [
+   "component:ToggleButton",
+   "chosenWhen",
+   "decision:chon-nut",
+   "Bấm xong, nút có giữ trạng thái bật/tắt không (Theo dõi → Đang theo dõi)? — Có ⇒ Có hai nhãn Label và Active label; khi bật, icon đổi từ outline sang fill. Nếu là cài đặt có hiệu lực ngay, xem cây Chọn một (Switch). — spec 6.7"
+  ],
+  [
+   "component:IconButtonNeutral",
+   "chosenWhen",
+   "decision:chon-nut",
+   "Bấm xong, nút có giữ trạng thái bật/tắt không (Theo dõi → Đang theo dõi)? — Không → Việc này lặp lại ở từng dòng của bảng hay từng thẻ của danh sách? — Có → Mỗi dòng / thẻ có từ hai hành động trở lên, hoặc có hành động phá huỷ? — Có ⇒ Hiện sẵn tối đa một nút Ghost Small, các hành động còn lại cho vào menu. Lệnh xoá dòng nằm trong menu, xác nhận bằng Dialog có TextButtonDanger Solid. — spec 6.2, 6.23"
+  ],
+  [
+   "component:TextButtonNeutral",
+   "chosenWhen",
+   "decision:chon-nut",
+   "Bấm xong, nút có giữ trạng thái bật/tắt không (Theo dõi → Đang theo dõi)? — Không → Việc này lặp lại ở từng dòng của bảng hay từng thẻ của danh sách? — Có → Mỗi dòng / thẻ có từ hai hành động trở lên, hoặc có hành động phá huỷ? — Không → Nút nằm trên thẻ nền background-surface? — Có ⇒ Nền nhạt, không viền, dành cho hành động lặp trên thẻ. Không đặt trên background-subtle. — spec 6.1"
+  ],
+  [
+   "component:TextButtonNeutral",
+   "chosenWhen",
+   "decision:chon-nut",
+   "Bấm xong, nút có giữ trạng thái bật/tắt không (Theo dõi → Đang theo dõi)? — Không → Việc này lặp lại ở từng dòng của bảng hay từng thẻ của danh sách? — Có → Mỗi dòng / thẻ có từ hai hành động trở lên, hoặc có hành động phá huỷ? — Không → Nút nằm trên thẻ nền background-surface? — Không ⇒ Hành động lặp lại không bao giờ dùng Solid. — spec 6.1"
+  ],
+  [
+   "component:TextButtonDanger",
+   "chosenWhen",
+   "decision:chon-nut",
+   "Bấm xong, nút có giữ trạng thái bật/tắt không (Theo dõi → Đang theo dõi)? — Không → Việc này lặp lại ở từng dòng của bảng hay từng thẻ của danh sách? — Không → Đây là việc phá huỷ, không hoàn tác được (xoá tài khoản, huỷ đơn, gỡ thiết bị)? — Có ⇒ Dùng Solid cho nút xác nhận trong Dialog hoặc sheet (ButtonGroup Tone=Danger). Đăng xuất hay bỏ qua vẫn làm lại được, nên vẫn dùng Neutral. — spec 6.1, 6.9"
+  ],
+  [
+   "component:ButtonGroup",
+   "chosenWhen",
+   "decision:chon-nut",
+   "Bấm xong, nút có giữ trạng thái bật/tắt không (Theo dõi → Đang theo dõi)? — Không → Việc này lặp lại ở từng dòng của bảng hay từng thẻ của danh sách? — Không → Đây là việc phá huỷ, không hoàn tác được (xoá tài khoản, huỷ đơn, gỡ thiết bị)? — Không → Đây là việc chính của màn? — Có → Có thêm một lối phụ đi kèm, ở footer của sheet, dialog hay màn kết quả? — Có ⇒ Nút chính Solid, nút phụ Outline, cùng cỡ Large. Đừng tự xếp hai nút cạnh nhau. — spec 6.9"
+  ],
+  [
+   "component:TextButtonAccent",
+   "chosenWhen",
+   "decision:chon-nut",
+   "Bấm xong, nút có giữ trạng thái bật/tắt không (Theo dõi → Đang theo dõi)? — Không → Việc này lặp lại ở từng dòng của bảng hay từng thẻ của danh sách? — Không → Đây là việc phá huỷ, không hoàn tác được (xoá tài khoản, huỷ đơn, gỡ thiết bị)? — Không → Đây là việc chính của màn? — Có → Có thêm một lối phụ đi kèm, ở footer của sheet, dialog hay màn kết quả? — Không ⇒ Mỗi màn chỉ một nút Solid, Accent hoặc Danger. — spec 6.1"
+  ],
+  [
+   "component:IconButtonNeutral",
+   "chosenWhen",
+   "decision:chon-nut",
+   "Bấm xong, nút có giữ trạng thái bật/tắt không (Theo dõi → Đang theo dõi)? — Không → Việc này lặp lại ở từng dòng của bảng hay từng thẻ của danh sách? — Không → Đây là việc phá huỷ, không hoàn tác được (xoá tài khoản, huỷ đơn, gỡ thiết bị)? — Không → Đây là việc chính của màn? — Không → Chỗ đặt chỉ đủ cho một icon (thanh điều hướng, góc thẻ, cạnh ô nhập)? — Có ⇒ Nút chỉ có icon vẫn phải có tên: qua label, hoặc Tooltip relation=\"label\". — spec 6.2"
+  ],
+  [
+   "component:TextButtonNeutral",
+   "chosenWhen",
+   "decision:chon-nut",
+   "Bấm xong, nút có giữ trạng thái bật/tắt không (Theo dõi → Đang theo dõi)? — Không → Việc này lặp lại ở từng dòng của bảng hay từng thẻ của danh sách? — Không → Đây là việc phá huỷ, không hoàn tác được (xoá tài khoản, huỷ đơn, gỡ thiết bị)? — Không → Đây là việc chính của màn? — Không → Chỗ đặt chỉ đủ cho một icon (thanh điều hướng, góc thẻ, cạnh ô nhập)? — Không ⇒ Lối phụ cạnh nút chính dùng Outline, việc ít quan trọng hơn dùng Ghost. — spec 6.1"
+  ],
+  [
+   "answer:Sang cây Phân loại nội dung",
+   "chosenWhen",
+   "decision:dieu-huong",
+   "Người dùng chỉ đổi nội dung trong màn đang xem, không sang màn khác? — Có ⇒ Đổi nội dung trong một màn là việc của Tab, không phải điều hướng giữa các màn."
+  ],
+  [
+   "component:SideNav",
+   "chosenWhen",
+   "decision:dieu-huong",
+   "Người dùng chỉ đổi nội dung trong màn đang xem, không sang màn khác? — Không → Màn chạy trên desktop / web app (density Compact)? — Desktop → Người dùng chuyển giữa các khu vực chính của sản phẩm? — Có ⇒ Thanh dọc bên trái, mỗi lúc một mục Active, tối đa 2 cấp. Khi thu gọn, nhãn hiện thành Tooltip. — spec 6.27"
+  ],
+  [
+   "component:Breadcrumb",
+   "chosenWhen",
+   "decision:dieu-huong",
+   "Người dùng chỉ đổi nội dung trong màn đang xem, không sang màn khác? — Không → Màn chạy trên desktop / web app (density Compact)? — Desktop → Người dùng chuyển giữa các khu vực chính của sản phẩm? — Không ⇒ Cho biết trang đang xem nằm ở đâu trong cây trang. Mục cuối là trang hiện tại. — spec 6.25"
+  ],
+  [
+   "component:BottomBar",
+   "chosenWhen",
+   "decision:dieu-huong",
+   "Người dùng chỉ đổi nội dung trong màn đang xem, không sang màn khác? — Không → Màn chạy trên desktop / web app (density Compact)? — App, mini app → Người dùng chuyển giữa các màn chính ngang hàng của app? — Có ⇒ 2 đến 5 mục. Bấm một mục là sang màn đó, không phải lọc nội dung. — spec 6.22"
+  ],
+  [
+   "component:NavigationBar",
+   "chosenWhen",
+   "decision:dieu-huong",
+   "Người dùng chỉ đổi nội dung trong màn đang xem, không sang màn khác? — Không → Màn chạy trên desktop / web app (density Compact)? — App, mini app → Người dùng chuyển giữa các màn chính ngang hàng của app? — Không ⇒ Nút quay lại, tiêu đề màn và một hành động phụ. Dùng cho màn con, màn chi tiết và các bước trong một luồng. — spec 6.5"
+  ],
+  [
+   "component:NotificationBadge",
+   "chosenWhen",
+   "decision:hien-trang-thai",
+   "Báo có mục mới chưa xem (số hay chấm) trên icon, tab, mục BottomBar hay SideNav? — Có ⇒ Dùng họ màu attention, không đổi theo brand. Không dùng để báo lỗi. Mục BottomBar đang chọn thì ẩn badge. — spec 6.16, 6.22"
+  ],
+  [
+   "component:StatusIndicator",
+   "chosenWhen",
+   "decision:hien-trang-thai",
+   "Báo có mục mới chưa xem (số hay chấm) trên icon, tab, mục BottomBar hay SideNav? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Có ⇒ Dùng họ màu accent, nên đổi theo brand. Badge không có tone Highlight. — spec 6.15"
+  ],
+  [
+   "component:StatusIndicator",
+   "chosenWhen",
+   "decision:hien-trang-thai",
+   "Báo có mục mới chưa xem (số hay chấm) trên icon, tab, mục BottomBar hay SideNav? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Không → Trạng thái nằm trong một cột của bảng? — Có ⇒ Đừng tự đặt StatusIndicator vào ô Text. — spec 6.23"
+  ],
+  [
+   "component:Badge",
+   "chosenWhen",
+   "decision:hien-trang-thai",
+   "Báo có mục mới chưa xem (số hay chấm) trên icon, tab, mục BottomBar hay SideNav? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Không → Trạng thái nằm trong một cột của bảng? — Không → Nhãn đứng riêng, cần nền đặc và icon theo tone để nhìn là hiểu ngay? — Có ⇒ Dạng viên thuốc cao 24, luôn có icon fill, 4 tone. Không bấm được. — spec 6.14"
+  ],
+  [
+   "component:StatusIndicator",
+   "chosenWhen",
+   "decision:hien-trang-thai",
+   "Báo có mục mới chưa xem (số hay chấm) trên icon, tab, mục BottomBar hay SideNav? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Không → Trạng thái nằm trong một cột của bảng? — Không → Nhãn đứng riêng, cần nền đặc và icon theo tone để nhìn là hiểu ngay? — Không ⇒ Chấm màu kèm chữ, Container None hoặc Filled. Chấm nhấp nháy, và đứng yên khi người dùng bật giảm chuyển động. — spec 6.15"
   ],
   [
    "component:BottomBar",

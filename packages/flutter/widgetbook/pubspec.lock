@@ -363,7 +363,7 @@ packages:
       path: "../uu_ds_flutter"
       relative: true
     source: path
-    version: "1.0.0"
+    version: "1.0.1"
   vector_graphics:
     dependency: transitive
     description:
