@@ -1071,8 +1071,13 @@
     "Badge": [
       {
         "kind": "do",
-        "text": "A pill-shaped status label, not pressable.",
+        "text": "A pill-shaped label for a settled result or a classification (Đã giao, Đã huỷ, Bản nháp), not pressable. For a state still in progress, use StatusIndicator.",
         "source": "§6.14"
+      },
+      {
+        "kind": "must",
+        "text": "The end of a ListItem row uses Badge or NotificationBadge, even for a state in progress.",
+        "source": "§6.32"
       },
       {
         "kind": "must",
@@ -1096,6 +1101,16 @@
       }
     ],
     "StatusIndicator": [
+      {
+        "kind": "do",
+        "text": "Use for a state still in progress (Đang giao). For a settled result or a classification, use Badge.",
+        "source": "§6.15"
+      },
+      {
+        "kind": "must",
+        "text": "A status column in a table always uses StatusIndicator (TableCell Type=Status), even for a settled result.",
+        "source": "§6.23"
+      },
       {
         "kind": "must",
         "text": "Container=None: object-{tone} dot, text always object-primary (warning is only the dot).",

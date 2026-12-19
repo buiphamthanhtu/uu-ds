@@ -28,7 +28,7 @@ around the cells, adding no geometry.
 | `Number` | `body` **right**-aligned, `font-variant-numeric: tabular-nums` |
 | `Actions` | `TextButtonAccent` **Ghost Small** (`Action`, toggled by `TextButton`) + `IconButtonNeutral` **Ghost Small** (`More`, opens a `Menu`; toggled by `IconButton`) |
 | `Checkbox` | `Checkbox` (§6.3f) — row selection · cell width 64 |
-| `Status` | `StatusIndicator` (§6.15) left-aligned — status column (order, ticket, account); the status text lives in the indicator, the cell adds no text |
+| `Status` | `StatusIndicator` (§6.15) left-aligned — status column (order, ticket, account); even for a settled result; the status text lives in the indicator, the cell adds no text |
 | `Hover` | state layer `object-primary` · `opacity-5` over the whole cell |
 | `Selected` | background **`background-interactive-muted`** |
 

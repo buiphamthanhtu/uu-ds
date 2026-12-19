@@ -6,7 +6,7 @@
  },
  "name": "ÚÙ Design system — system map (ontology)",
  "description": "Knowledge map for AI: concepts, tokens, components, modes and the relations between them. Generated from tokens.json, the spec (§5 + components/*.md), real CSS / TSX and the decision trees; confused pairs are hand-written.",
- "generatedAt": "2026-12-17",
+ "generatedAt": "2026-12-19",
  "howToUse": [
   "Find a component: nodes of type Component; look at its usesToken / composedOf / confusedWith / chosenWhen edges.",
   "Find a token for a role: filter Token layer=semantic by role (background/object/border/overlay) and family.",
@@ -43,7 +43,7 @@
   "InternalComponent": 23,
   "DecisionTree": 10,
   "Answer": 6,
-  "Rule": 298
+  "Rule": 301
  },
  "nodes": [
   {
@@ -5645,7 +5645,7 @@
    "id": "decision:hien-trang-thai",
    "type": "DecisionTree",
    "name": "Hiện trạng thái",
-   "situation": "Màn cần cho người dùng thấy trạng thái của một thứ, hoặc báo có gì mới.",
+   "situation": "Màn cần cho người dùng thấy trạng thái hay phân loại của một thứ, hoặc báo có gì mới.",
    "page": "Nền tảng/Cây quyết định/Hiện trạng thái"
   },
   {
@@ -7260,7 +7260,7 @@
    "id": "rule:Badge/1",
    "type": "Rule",
    "kind": "do",
-   "text": "A pill-shaped status label, not pressable.",
+   "text": "A pill-shaped label for a settled result or a classification (Đã giao, Đã huỷ, Bản nháp), not pressable. For a state still in progress, use StatusIndicator.",
    "source": "§6.14",
    "scope": "Badge"
   },
@@ -7268,12 +7268,20 @@
    "id": "rule:Badge/2",
    "type": "Rule",
    "kind": "must",
+   "text": "The end of a ListItem row uses Badge or NotificationBadge, even for a state in progress.",
+   "source": "§6.32",
+   "scope": "Badge"
+  },
+  {
+   "id": "rule:Badge/3",
+   "type": "Rule",
+   "kind": "must",
    "text": "background-{status} only pairs with object-on-{status}.",
    "source": "§6.14",
    "scope": "Badge"
   },
   {
-   "id": "rule:Badge/3",
+   "id": "rule:Badge/4",
    "type": "Rule",
    "kind": "must",
    "text": "A 16 fill icon always shows before the text, by tone: Neutral circle-info · Success circle-check · Warning circle-warning · Error triangle-warning.",
@@ -7281,7 +7289,7 @@
    "scope": "Badge"
   },
   {
-   "id": "rule:Badge/4",
+   "id": "rule:Badge/5",
    "type": "Rule",
    "kind": "dont",
    "text": "No states (hover/pressed/disabled) — not a control.",
@@ -7289,7 +7297,7 @@
    "scope": "Badge"
   },
   {
-   "id": "rule:Badge/5",
+   "id": "rule:Badge/6",
    "type": "Rule",
    "kind": "dont",
    "text": "No size other than 24, no Highlight, the icon can't be turned off.",
@@ -7299,8 +7307,8 @@
   {
    "id": "rule:StatusIndicator/1",
    "type": "Rule",
-   "kind": "must",
-   "text": "Container=None: object-{tone} dot, text always object-primary (warning is only the dot).",
+   "kind": "do",
+   "text": "Use for a state still in progress (Đang giao). For a settled result or a classification, use Badge.",
    "source": "§6.15",
    "scope": "StatusIndicator"
   },
@@ -7308,12 +7316,28 @@
    "id": "rule:StatusIndicator/2",
    "type": "Rule",
    "kind": "must",
+   "text": "A status column in a table always uses StatusIndicator (TableCell Type=Status), even for a settled result.",
+   "source": "§6.23",
+   "scope": "StatusIndicator"
+  },
+  {
+   "id": "rule:StatusIndicator/3",
+   "type": "Rule",
+   "kind": "must",
+   "text": "Container=None: object-{tone} dot, text always object-primary (warning is only the dot).",
+   "source": "§6.15",
+   "scope": "StatusIndicator"
+  },
+  {
+   "id": "rule:StatusIndicator/4",
+   "type": "Rule",
+   "kind": "must",
    "text": "The dot pulses (opacity 1 → 0.3, 1.6s); it stays still when the user enables reduced motion.",
    "source": "§6.15",
    "scope": "StatusIndicator"
   },
   {
-   "id": "rule:StatusIndicator/3",
+   "id": "rule:StatusIndicator/5",
    "type": "Rule",
    "kind": "do",
    "text": "Highlight for \"this item deserves attention\" (Mới, Nổi bật, Đề xuất), uses the accent family.",
@@ -7321,7 +7345,7 @@
    "scope": "StatusIndicator"
   },
   {
-   "id": "rule:StatusIndicator/4",
+   "id": "rule:StatusIndicator/6",
    "type": "Rule",
    "kind": "dont",
    "text": "Don't use Highlight for errors (Error) or \"new and unseen\" (NotificationBadge).",
@@ -7329,7 +7353,7 @@
    "scope": "StatusIndicator"
   },
   {
-   "id": "rule:StatusIndicator/5",
+   "id": "rule:StatusIndicator/7",
    "type": "Rule",
    "kind": "dont",
    "text": "No states — not a control.",
@@ -16936,31 +16960,37 @@
    "component:NotificationBadge",
    "chosenWhen",
    "decision:hien-trang-thai",
-   "Báo có mục mới chưa xem (số hay chấm) trên icon, tab, mục BottomBar hay SideNav? — Có ⇒ Dùng họ màu attention, không đổi theo brand. Không dùng để báo lỗi. Mục BottomBar đang chọn thì ẩn badge. — spec 6.16, 6.22"
-  ],
-  [
-   "component:StatusIndicator",
-   "chosenWhen",
-   "decision:hien-trang-thai",
-   "Báo có mục mới chưa xem (số hay chấm) trên icon, tab, mục BottomBar hay SideNav? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Có ⇒ Dùng họ màu accent, nên đổi theo brand. Badge không có tone Highlight. — spec 6.15"
-  ],
-  [
-   "component:StatusIndicator",
-   "chosenWhen",
-   "decision:hien-trang-thai",
-   "Báo có mục mới chưa xem (số hay chấm) trên icon, tab, mục BottomBar hay SideNav? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Không → Trạng thái nằm trong một cột của bảng? — Có ⇒ Đừng tự đặt StatusIndicator vào ô Text. — spec 6.23"
+   "Báo có mục mới chưa xem (số hay chấm) trên icon, tab, hàng danh sách, mục BottomBar hay SideNav? — Có ⇒ Dùng họ màu attention, không đổi theo brand. Không dùng để báo lỗi. Mục BottomBar đang chọn thì ẩn badge. — spec 6.16, 6.22"
   ],
   [
    "component:Badge",
    "chosenWhen",
    "decision:hien-trang-thai",
-   "Báo có mục mới chưa xem (số hay chấm) trên icon, tab, mục BottomBar hay SideNav? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Không → Trạng thái nằm trong một cột của bảng? — Không → Nhãn đứng riêng, cần nền đặc và icon theo tone để nhìn là hiểu ngay? — Có ⇒ Dạng viên thuốc cao 24, luôn có icon fill, 4 tone. Không bấm được. — spec 6.14"
+   "Báo có mục mới chưa xem (số hay chấm) trên icon, tab, hàng danh sách, mục BottomBar hay SideNav? — Không → Nhãn nằm ở cuối một hàng danh sách (ListItem)? — Có ⇒ Cuối hàng ListItem dùng Badge kể cả khi trạng thái còn đang diễn ra, không đặt StatusIndicator, nên cũng không đặt nhãn \"Mới\" ở đây. — spec 6.14, 6.32"
   ],
   [
    "component:StatusIndicator",
    "chosenWhen",
    "decision:hien-trang-thai",
-   "Báo có mục mới chưa xem (số hay chấm) trên icon, tab, mục BottomBar hay SideNav? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Không → Trạng thái nằm trong một cột của bảng? — Không → Nhãn đứng riêng, cần nền đặc và icon theo tone để nhìn là hiểu ngay? — Không ⇒ Chấm màu kèm chữ, Container None hoặc Filled. Chấm nhấp nháy, và đứng yên khi người dùng bật giảm chuyển động. — spec 6.15"
+   "Báo có mục mới chưa xem (số hay chấm) trên icon, tab, hàng danh sách, mục BottomBar hay SideNav? — Không → Nhãn nằm ở cuối một hàng danh sách (ListItem)? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Có ⇒ Dùng họ màu accent, nên đổi theo brand. Badge không có tone Highlight. — spec 6.15"
+  ],
+  [
+   "component:StatusIndicator",
+   "chosenWhen",
+   "decision:hien-trang-thai",
+   "Báo có mục mới chưa xem (số hay chấm) trên icon, tab, hàng danh sách, mục BottomBar hay SideNav? — Không → Nhãn nằm ở cuối một hàng danh sách (ListItem)? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Không → Trạng thái nằm trong một cột của bảng? — Có ⇒ Cột trạng thái luôn dùng StatusIndicator, kể cả kết quả đã xong như Đã giao. Đừng tự đặt StatusIndicator vào ô Text. — spec 6.23"
+  ],
+  [
+   "component:StatusIndicator",
+   "chosenWhen",
+   "decision:hien-trang-thai",
+   "Báo có mục mới chưa xem (số hay chấm) trên icon, tab, hàng danh sách, mục BottomBar hay SideNav? — Không → Nhãn nằm ở cuối một hàng danh sách (ListItem)? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Không → Trạng thái nằm trong một cột của bảng? — Không → Trạng thái này còn đang diễn ra (như Đang giao)? — Có ⇒ Chấm màu kèm chữ, Container None hoặc Filled. Chấm nhấp nháy, và đứng yên khi người dùng bật giảm chuyển động. — spec 6.15"
+  ],
+  [
+   "component:Badge",
+   "chosenWhen",
+   "decision:hien-trang-thai",
+   "Báo có mục mới chưa xem (số hay chấm) trên icon, tab, hàng danh sách, mục BottomBar hay SideNav? — Không → Nhãn nằm ở cuối một hàng danh sách (ListItem)? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Không → Trạng thái nằm trong một cột của bảng? — Không → Trạng thái này còn đang diễn ra (như Đang giao)? — Không ⇒ Kết quả đã xong hoặc phân loại: Đã giao, Đã huỷ, Bản nháp. Luôn có icon fill theo tone, 4 tone, không bấm được. — spec 6.14"
   ],
   [
    "component:BottomBar",
@@ -18098,6 +18128,11 @@
    "rule:Badge/5"
   ],
   [
+   "component:Badge",
+   "hasRule",
+   "rule:Badge/6"
+  ],
+  [
    "component:StatusIndicator",
    "hasRule",
    "rule:StatusIndicator/1"
@@ -18121,6 +18156,16 @@
    "component:StatusIndicator",
    "hasRule",
    "rule:StatusIndicator/5"
+  ],
+  [
+   "component:StatusIndicator",
+   "hasRule",
+   "rule:StatusIndicator/6"
+  ],
+  [
+   "component:StatusIndicator",
+   "hasRule",
+   "rule:StatusIndicator/7"
   ],
   [
    "component:CardPushNotification",
@@ -18627,7 +18672,7 @@
    "component:Badge",
    "confusedWith",
    "component:StatusIndicator",
-   "Badge is a 24 label with a solid background; StatusIndicator is a status dot + text, with Container None / Filled."
+   "Badge is a settled result or a classification (Đã giao, Bản nháp); StatusIndicator is a state still in progress (Đang giao). By placement: table status columns use StatusIndicator, the end of a ListItem row uses Badge."
   ],
   [
    "component:NotificationBadge",

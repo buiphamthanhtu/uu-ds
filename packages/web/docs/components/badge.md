@@ -1,6 +1,6 @@
 ### 6.14 Badge (`Badge`)
 
-Pill-shaped status label, not clickable. The only prop is **`Tone`** = `Neutral` · `Success` · `Warning` · `Error` (4 variants).
+Pill-shaped label for a settled result or a classification (Đã giao, Đã huỷ, Bản nháp), not clickable. For a state still in progress (Đang giao), use `StatusIndicator` (6.15). Exception: the end of a `ListItem` row (`Trailing=Badge`, 6.32) uses `Badge` even for a state in progress. The only prop is **`Tone`** = `Neutral` · `Success` · `Warning` · `Error` (4 variants).
 
 - HORIZONTAL · height **24** (`size-6`) · left padding **4** (`gap-1`), right **8** (`gap-2`) · gap **4** (`gap-1`) · HUG to the text · radius `rounded-circle`.
 - **Icon** before the text, **always shown**: size **16** (`size-4`), `fill` style, same color as the text. The icon follows the tone and cannot be changed: Neutral `circle-info` · Success `circle-check` · Warning `circle-warning` · Error `triangle-warning`.

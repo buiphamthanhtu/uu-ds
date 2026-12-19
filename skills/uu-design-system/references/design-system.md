@@ -200,12 +200,13 @@ Each status family has two separate roles — don't cross-pair:
 
 **The `attention` family — "new, not yet seen"**
 
-`attention` signals **something new the user has not seen yet**: unread count, a "new" dot, a "Mới" label.
+`attention` signals **something new the user has not seen yet**: an unread count or a "new" dot. The text label "Mới" is
+not in this family: it uses `StatusIndicator` `Tone=Highlight` (`accent`, 6.15).
 It is **not** about risk or errors:
 
 | Family | Meaning | Example |
 |---|---|---|
-| `attention` | new, not seen yet — fine to ignore | "3" badge on the bell, dot on a tab, "Mới" label |
+| `attention` | new, not seen yet — fine to ignore | "3" badge on the bell, dot on a tab |
 | `warning` | risky, be careful before acting | about to expire, low balance, irreversible action |
 | `negative` | broken or wrong, must fix | invalid input, send failed |
 

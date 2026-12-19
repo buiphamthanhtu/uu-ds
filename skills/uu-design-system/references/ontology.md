@@ -1,6 +1,6 @@
 # UU DS — system map (ontology, summary)
 
-Full version: `ontology.json` (852 nodes · 2068 relations). Generated — 2026-12-17.
+Full version: `ontology.json` (855 nodes · 2072 relations). Generated — 2026-12-19.
 
 ## Relations
 
@@ -428,7 +428,8 @@ Prop: `Type` (Neutral · Negative · Positive · Warning)
 
 Prop: `Tone` (Neutral · Success · Warning · Error)
 
-- **do** — A pill-shaped status label, not pressable. (§6.14)
+- **do** — A pill-shaped label for a settled result or a classification (Đã giao, Đã huỷ, Bản nháp), not pressable. For a state still in progress, use StatusIndicator. (§6.14)
+- **must** — The end of a ListItem row uses Badge or NotificationBadge, even for a state in progress. (§6.32)
 - **must** — background-{status} only pairs with object-on-{status}. (§6.14)
 - **must** — A 16 fill icon always shows before the text, by tone: Neutral circle-info · Success circle-check · Warning circle-warning · Error triangle-warning. (§6.14)
 - **dont** — No states (hover/pressed/disabled) — not a control. (§6.14)
@@ -438,6 +439,8 @@ Prop: `Tone` (Neutral · Success · Warning · Error)
 
 Prop: `Tone` (Neutral · Success · Warning · Error · Highlight), `Container` (None · Filled)
 
+- **do** — Use for a state still in progress (Đang giao). For a settled result or a classification, use Badge. (§6.15)
+- **must** — A status column in a table always uses StatusIndicator (TableCell Type=Status), even for a settled result. (§6.23)
 - **must** — Container=None: object-{tone} dot, text always object-primary (warning is only the dot). (§6.15)
 - **must** — The dot pulses (opacity 1 → 0.3, 1.6s); it stays still when the user enables reduced motion. (§6.15)
 - **do** — Highlight for "this item deserves attention" (Mới, Nổi bật, Đề xuất), uses the accent family. (§6.15)
@@ -619,7 +622,7 @@ Prop: `State` (Default · Hover · Pressed · Disabled)
 - `CardSheet` ≠ `SideSheet` — CardSheet / Sheet for apps (mobile); SideSheet for desktop, sliding in from the right edge.
 - `TextButtonDanger` ≠ `TextButtonNeutral` — Danger only for irreversible actions; sign out and skip are reversible → Neutral.
 - `TextButtonAccent` ≠ `TextButtonNeutral` — Accent for the main action of the screen; Neutral for secondary, neutral actions.
-- `Badge` ≠ `StatusIndicator` — Badge is a 24 label with a solid background; StatusIndicator is a status dot + text, with Container None / Filled.
+- `Badge` ≠ `StatusIndicator` — Badge is a settled result or a classification (Đã giao, Bản nháp); StatusIndicator is a state still in progress (Đang giao). By placement: table status columns use StatusIndicator, the end of a ListItem row uses Badge.
 - `NotificationBadge` ≠ `StatusIndicator` — NotificationBadge (attention family) signals something new and unseen; StatusIndicator Highlight (accent family) marks an item worth attention.
 - `ErrorScreen` ≠ `ErrorSection` — ErrorScreen when the error blocks the whole core function; ErrorSection when it is only one block.
 - `EmptyScreen` ≠ `EmptySection` — EmptyScreen when the whole screen has no data yet; EmptySection for one empty block / table.
@@ -669,8 +672,9 @@ Prop: `State` (Default · Hover · Pressed · Disabled)
 - **Breadcrumb** (Điều hướng): Người dùng chỉ đổi nội dung trong màn đang xem, không sang màn khác? — Không → Màn chạy trên desktop / web app (density Compact)? — Desktop → Người dùng chuyển giữa các khu vực chính của sản phẩm? — Không ⇒ Cho biết trang đang xem nằm ở đâu trong cây trang. Mục cuối là trang hiện tại. — spec 6.25
 - **BottomBar** (Điều hướng): Người dùng chỉ đổi nội dung trong màn đang xem, không sang màn khác? — Không → Màn chạy trên desktop / web app (density Compact)? — App, mini app → Người dùng chuyển giữa các màn chính ngang hàng của app? — Có ⇒ 2 đến 5 mục. Bấm một mục là sang màn đó, không phải lọc nội dung. — spec 6.22
 - **NavigationBar** (Điều hướng): Người dùng chỉ đổi nội dung trong màn đang xem, không sang màn khác? — Không → Màn chạy trên desktop / web app (density Compact)? — App, mini app → Người dùng chuyển giữa các màn chính ngang hàng của app? — Không ⇒ Nút quay lại, tiêu đề màn và một hành động phụ. Dùng cho màn con, màn chi tiết và các bước trong một luồng. — spec 6.5
-- **NotificationBadge** (Hiện trạng thái): Báo có mục mới chưa xem (số hay chấm) trên icon, tab, mục BottomBar hay SideNav? — Có ⇒ Dùng họ màu attention, không đổi theo brand. Không dùng để báo lỗi. Mục BottomBar đang chọn thì ẩn badge. — spec 6.16, 6.22
-- **StatusIndicator** (Hiện trạng thái): Báo có mục mới chưa xem (số hay chấm) trên icon, tab, mục BottomBar hay SideNav? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Có ⇒ Dùng họ màu accent, nên đổi theo brand. Badge không có tone Highlight. — spec 6.15
-- **StatusIndicator** (Hiện trạng thái): Báo có mục mới chưa xem (số hay chấm) trên icon, tab, mục BottomBar hay SideNav? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Không → Trạng thái nằm trong một cột của bảng? — Có ⇒ Đừng tự đặt StatusIndicator vào ô Text. — spec 6.23
-- **Badge** (Hiện trạng thái): Báo có mục mới chưa xem (số hay chấm) trên icon, tab, mục BottomBar hay SideNav? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Không → Trạng thái nằm trong một cột của bảng? — Không → Nhãn đứng riêng, cần nền đặc và icon theo tone để nhìn là hiểu ngay? — Có ⇒ Dạng viên thuốc cao 24, luôn có icon fill, 4 tone. Không bấm được. — spec 6.14
-- **StatusIndicator** (Hiện trạng thái): Báo có mục mới chưa xem (số hay chấm) trên icon, tab, mục BottomBar hay SideNav? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Không → Trạng thái nằm trong một cột của bảng? — Không → Nhãn đứng riêng, cần nền đặc và icon theo tone để nhìn là hiểu ngay? — Không ⇒ Chấm màu kèm chữ, Container None hoặc Filled. Chấm nhấp nháy, và đứng yên khi người dùng bật giảm chuyển động. — spec 6.15
+- **NotificationBadge** (Hiện trạng thái): Báo có mục mới chưa xem (số hay chấm) trên icon, tab, hàng danh sách, mục BottomBar hay SideNav? — Có ⇒ Dùng họ màu attention, không đổi theo brand. Không dùng để báo lỗi. Mục BottomBar đang chọn thì ẩn badge. — spec 6.16, 6.22
+- **Badge** (Hiện trạng thái): Báo có mục mới chưa xem (số hay chấm) trên icon, tab, hàng danh sách, mục BottomBar hay SideNav? — Không → Nhãn nằm ở cuối một hàng danh sách (ListItem)? — Có ⇒ Cuối hàng ListItem dùng Badge kể cả khi trạng thái còn đang diễn ra, không đặt StatusIndicator, nên cũng không đặt nhãn "Mới" ở đây. — spec 6.14, 6.32
+- **StatusIndicator** (Hiện trạng thái): Báo có mục mới chưa xem (số hay chấm) trên icon, tab, hàng danh sách, mục BottomBar hay SideNav? — Không → Nhãn nằm ở cuối một hàng danh sách (ListItem)? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Có ⇒ Dùng họ màu accent, nên đổi theo brand. Badge không có tone Highlight. — spec 6.15
+- **StatusIndicator** (Hiện trạng thái): Báo có mục mới chưa xem (số hay chấm) trên icon, tab, hàng danh sách, mục BottomBar hay SideNav? — Không → Nhãn nằm ở cuối một hàng danh sách (ListItem)? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Không → Trạng thái nằm trong một cột của bảng? — Có ⇒ Cột trạng thái luôn dùng StatusIndicator, kể cả kết quả đã xong như Đã giao. Đừng tự đặt StatusIndicator vào ô Text. — spec 6.23
+- **StatusIndicator** (Hiện trạng thái): Báo có mục mới chưa xem (số hay chấm) trên icon, tab, hàng danh sách, mục BottomBar hay SideNav? — Không → Nhãn nằm ở cuối một hàng danh sách (ListItem)? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Không → Trạng thái nằm trong một cột của bảng? — Không → Trạng thái này còn đang diễn ra (như Đang giao)? — Có ⇒ Chấm màu kèm chữ, Container None hoặc Filled. Chấm nhấp nháy, và đứng yên khi người dùng bật giảm chuyển động. — spec 6.15
+- **Badge** (Hiện trạng thái): Báo có mục mới chưa xem (số hay chấm) trên icon, tab, hàng danh sách, mục BottomBar hay SideNav? — Không → Nhãn nằm ở cuối một hàng danh sách (ListItem)? — Không → Đánh dấu mục đáng chú ý (Mới, Nổi bật, Đề xuất), không phải một trạng thái? — Không → Trạng thái nằm trong một cột của bảng? — Không → Trạng thái này còn đang diễn ra (như Đang giao)? — Không ⇒ Kết quả đã xong hoặc phân loại: Đã giao, Đã huỷ, Bản nháp. Luôn có icon fill theo tone, 4 tone, không bấm được. — spec 6.14

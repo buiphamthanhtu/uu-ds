@@ -1,6 +1,6 @@
 ### 6.15 Status indicator (`StatusIndicator`)
 
-Colored dot + status text. Two props: **`Tone`** = `Neutral` · `Success` · `Warning` · `Error` · **`Highlight`**; **`Container`** = `None` · `Filled` (**10 variants**).
+Colored dot + text for a state still in progress (Đang giao). For a settled result or a classification, use `Badge` (6.14). Exception: a status column in a table always uses `StatusIndicator` (`TableCell` `Type=Status`, 6.23), even for a settled result. Two props: **`Tone`** = `Neutral` · `Success` · `Warning` · `Error` · **`Highlight`**; **`Container`** = `None` · `Filled` (**10 variants**).
 
 Structure: HORIZONTAL · gap **6** (`gap-1-5`) · `Dot` (ellipse **8×8**, `size-2`) · text **`title-sm`** 600.
 

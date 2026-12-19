@@ -366,7 +366,7 @@ class UuWidgetbook extends StatelessWidget {
           ]),
           WidgetbookComponent(name: 'Badge', useCases: [
             WidgetbookUseCase(name: '4 tone', builder: (_) => const Wrap(spacing: UuGap.g3, children: [
-              UuBadge(label: 'Mới'), UuBadge(label: 'Đã giao', tone: UuTone.success), UuBadge(label: 'Sắp hết hạn', tone: UuTone.warning), UuBadge(label: 'Đã huỷ', tone: UuTone.error),
+              UuBadge(label: 'Bản nháp'), UuBadge(label: 'Đã giao', tone: UuTone.success), UuBadge(label: 'Giao một phần', tone: UuTone.warning), UuBadge(label: 'Đã huỷ', tone: UuTone.error),
             ])),
           ]),
           WidgetbookComponent(name: 'StatusIndicator', useCases: [

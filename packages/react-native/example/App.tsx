@@ -120,7 +120,7 @@ function Gallery({ brand, setBrand, density, setDensity }: { brand: UuBrand; set
           <Row>
             <UuBadge label="Mặc định" />
             <UuBadge label="Đã giao" tone="success" />
-            <UuBadge label="Chờ duyệt" tone="warning" />
+            <UuBadge label="Giao một phần" tone="warning" />
             <UuBadge label="Lỗi" tone="error" />
           </Row>
           <Row>
