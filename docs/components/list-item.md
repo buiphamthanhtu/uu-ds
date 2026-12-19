@@ -28,7 +28,7 @@ ListItem          H · gap 12 · horizontal padding list/padding-x (16 · Compac
 | `Chevron` | `chevron-right` **16**, `object-secondary` — the row opens another screen |
 | `Switch` | `Switch` (§6.17) |
 | `Value` (`.ListValue`) | `body` text `object-secondary`, one line — the current setting (e.g. "Tiếng Việt") |
-| `Badge` | `Badge` (§6.14) or `NotificationBadge` (§6.16) |
+| `Badge` | `Badge` (§6.14), even for a state in progress, or `NotificationBadge` (§6.16) |
 | `Action` | `IconButtonNeutral` Ghost Small — one separate action on the row (edit, delete, call) |
 
 **Divider**: a 1px `border-muted` line at the bottom of the row, **indented to the Content** (starting at the Title's left edge, not running
